@@ -17,6 +17,14 @@ export interface EventLink {
   url: string;
 }
 
+/** One session within an event, e.g. a keynote or a workshop. */
+export interface EventSession {
+  /** Session type shown as the block label, e.g. 'Keynote', 'Workshop', 'Talk', 'Poster' */
+  label: string;
+  title: string;
+  speakers?: EventSpeaker[];
+}
+
 export interface EventSpeaker {
   name: string;
   /** Optional profile URL (LinkedIn, staff page, personal site) */
@@ -47,10 +55,41 @@ export interface TesseraEvent {
   talk?: string;
   /** Body copy for the internal detail page. HTML or plain text. */
   description?: string;
+  /** For events with more than one Tessera session (e.g. a keynote and a workshop).
+   *  When set, each session is shown as its own labelled block on the detail page,
+   *  in place of the single talk + speakers block. */
+  sessions?: EventSession[];
 }
 
 export const tesseraEvents: TesseraEvent[] = [
   // --- Add events below, newest first ---
+  {
+    id: 'ml4eo-2027',
+    title: 'ML4EO 2027',
+    date: '2027-06-14',
+    dateEnd: '2027-06-16',
+    location: 'University of Exeter',
+    organiser: 'ML4EO',
+    links: [
+      { label: 'Event page', url: 'https://ml4eo.org/' },
+      { label: 'Workshop details', url: 'https://ml4eo.org/workshops/' },
+      { label: 'Programme', url: 'https://ml4eo.org/programme/' },
+    ],
+    sessions: [
+      {
+        label: 'Keynote',
+        title: 'Tessera: Democratising access to Earth Observation',
+        speakers: [{ name: 'Srinivasan Keshav', url: 'https://www.cst.cam.ac.uk/people/sk818' }],
+      },
+      {
+        label: 'Workshop',
+        title: 'Introduction to the Tessera Geospatial Foundation Model: Workshop on Earth Intelligence with Embeddings-as-Data',
+        speakers: [{ name: 'Zhengpeng (Frank) Feng', url: 'https://www.linkedin.com/in/zhengpeng-feng-2410a132a/' }],
+      },
+    ],
+    // TODO: add keynote and workshop days, times and rooms once ML4EO publishes the 2027 programme.
+    description: "Two Tessera sessions at Machine Learning for Earth Observation (ML4EO) 2027: a keynote by Srinivasan Keshav and a hands-on workshop led by Zhengpeng (Frank) Feng, his second Tessera workshop at the conference after June 2026. Timings will be added once the programme is published.",
+  },
   {
     id: 'egu-2027',
     title: 'EGU General Assembly 2027',
@@ -311,9 +350,19 @@ export const tesseraEvents: TesseraEvent[] = [
       { label: 'Workshop details', url: 'https://ml4eo.org/workshops/' },
       { label: 'Programme', url: 'https://ml4eo.org/programme/' },
     ],
-    speakers: [{ name: 'Zhengpeng (Frank) Feng', url: 'https://www.linkedin.com/in/zhengpeng-feng-2410a132a/' }],
-    talk: 'Introduction to the TESSERA Geospatial Foundation Model: Hands-on Earth Intelligence with Embedding-as-Data',
-    description: "Zhengpeng (Frank) Feng led a hands-on workshop on Tessera as part of Workshop Slot 1 at ML4EO 2026 (Monday 22 June, 9:00am, room PCC 2.6, Peter Chalk Centre). Participants used the GeoTessera Python library to retrieve embeddings for a region of their choice, explored them interactively using the Tessera Embeddings Explorer, and trained a lightweight classifier — all without a GPU or cloud account.",
+    sessions: [
+      {
+        label: 'Workshop',
+        title: 'Introduction to the Tessera Geospatial Foundation Model: Hands-on Earth Intelligence with Embedding-as-Data',
+        speakers: [{ name: 'Zhengpeng (Frank) Feng', url: 'https://www.linkedin.com/in/zhengpeng-feng-2410a132a/' }],
+      },
+      {
+        label: 'Talk',
+        title: 'Detecting old-growth forests with geospatial foundation model embeddings and spatial validation',
+        speakers: [{ name: 'Thomas Ratsakatika', url: 'https://ratsakatika.com/' }],
+      },
+    ],
+    description: "Zhengpeng (Frank) Feng led a hands-on workshop on Tessera as part of Workshop Slot 1 at ML4EO 2026 (Monday 22 June, 9:00am, room PCC 2.6, Peter Chalk Centre). Participants used the GeoTessera Python library to retrieve embeddings for a region of their choice, explored them interactively using the Tessera Embeddings Explorer, and trained a lightweight classifier — all without a GPU or cloud account. PhD researcher Thomas Ratsakatika (Department of Geography, Cambridge) also gave a talk, 'Detecting old-growth forests with geospatial foundation model embeddings and spatial validation', on Tuesday 23 June (2:45pm, Newman Blue Lecture Theatre, Peter Chalk Centre).",
   },
   {
     id: 'cng-london-2026',
